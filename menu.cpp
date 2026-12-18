@@ -1,11 +1,6 @@
 #include "menu.h"
 
 // PIC: Vyra Syabina
-void fiturBelumTersedia() {
-    cout << "Fitur ini belum tersedia pada progress 80%.\n";
-}
-
-// PIC: Vyra Syabina
 void tampilMenuUtama() {
     cout << "\n=============================================\n";
     cout << "     APLIKASI POSTINGAN & KOMENTAR SOSMED\n";
@@ -102,7 +97,7 @@ void subMenuShow(ListPost LP, ListUser LU, ListComment LC) {
             case 3: menuShowUserFromPost(LP, LC); break;
             case 4: menuShowPostFromUser(LU, LC); break;
             case 5: showPostWithUser(LP, LC); break;
-            case 6: fiturBelumTersedia(); break;
+            case 6: showUserWithPost(LU, LC); break;
             case 0: break;
             default: cout << "Pilihan tidak valid.\n";
         }
@@ -125,9 +120,9 @@ void subMenuCountEdit(ListPost LP, ListUser LU, ListComment &LC) {
         switch (pilih) {
             case 1: menuCountUserOnPost(LP, LC); break;
             case 2: menuCountPostOnUser(LU, LC); break;
-            case 3: fiturBelumTersedia(); break;
-            case 4: fiturBelumTersedia(); break;
-            case 5: fiturBelumTersedia(); break;
+            case 3: countUserTanpaRelasi(LU, LC); break;
+            case 4: countPostTanpaRelasi(LP, LC); break;
+            case 5: menuEditRelasi(LP, LU, LC); break;
             case 0: break;
             default: cout << "Pilihan tidak valid.\n";
         }

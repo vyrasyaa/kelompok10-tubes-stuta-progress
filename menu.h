@@ -3,7 +3,6 @@
 
 #include "comment.h"
 
-void fiturBelumTersedia();
 void tampilMenuUtama();
 void subMenuInsert(ListPost &LP, ListUser &LU, ListComment &LC);
 void subMenuDelete(ListPost &LP, ListUser &LU, ListComment &LC);

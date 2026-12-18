@@ -43,7 +43,11 @@ void menuFindRelasi(ListPost LP, ListUser LU, ListComment LC);
 void menuShowUserFromPost(ListPost LP, ListComment LC);
 void menuShowPostFromUser(ListUser LU, ListComment LC);
 void showPostWithUser(ListPost LP, ListComment LC);
+void showUserWithPost(ListUser LU, ListComment LC);
 void menuCountUserOnPost(ListPost LP, ListComment LC);
 void menuCountPostOnUser(ListUser LU, ListComment LC);
+void countUserTanpaRelasi(ListUser LU, ListComment LC);
+void countPostTanpaRelasi(ListPost LP, ListComment LC);
+void menuEditRelasi(ListPost LP, ListUser LU, ListComment &LC);
 
 #endif // COMMENT_H_INCLUDED

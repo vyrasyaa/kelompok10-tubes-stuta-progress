@@ -326,6 +326,36 @@ void showPostWithUser(ListPost LP, ListComment LC) {
     }
 }
 
+// PIC: Dhea Muthiananda Azzahra
+void showUserWithPost(ListUser LU, ListComment LC) {
+    if (LU.first == NULL) {
+        cout << "Belum ada akun pengguna.\n";
+        return;
+    }
+    adrUser U = LU.first;
+    while (U != NULL) {
+        cout << "---------------------------------------------\n";
+        cout << "User " << U->info.id_user << " : " << U->info.nama_user
+             << " (@" << U->info.username << ", " << U->info.umur << " th)\n";
+        int jumlah = 0;
+        adrComment C = LC.first;
+        while (C != NULL) {
+            if (C->childUser == U) {
+                jumlah++;
+                cout << "  " << jumlah << ". " << C->parentPost->info.id_post << " - "
+                     << C->parentPost->info.isi_post << "\n";
+                cout << "     ";
+                tampilInfoComment(C);
+            }
+            C = C->next;
+        }
+        if (jumlah == 0) {
+            cout << "  (belum ada komentar)\n";
+        }
+        U = U->next;
+    }
+}
+
 // PIC: Vyra Syabina
 void menuCountUserOnPost(ListPost LP, ListComment LC) {
     if (LP.first == NULL) {
@@ -374,4 +404,107 @@ void menuCountPostOnUser(ListUser LU, ListComment LC) {
         C = C->next;
     }
     cout << "Jumlah komentar oleh user " << id << ": " << jumlah << "\n";
+}
+
+// PIC: Dhea Muthiananda Azzahra
+void countUserTanpaRelasi(ListUser LU, ListComment LC) {
+    if (LU.first == NULL) {
+        cout << "Belum ada akun pengguna.\n";
+        return;
+    }
+    int jumlah = 0;
+    adrUser U = LU.first;
+    while (U != NULL) {
+        bool ada = false;
+        adrComment C = LC.first;
+        while (C != NULL && !ada) {
+            if (C->childUser == U) {
+                ada = true;
+            }
+            C = C->next;
+        }
+        if (!ada) {
+            jumlah++;
+            cout << "  - " << U->info.id_user << " " << U->info.nama_user << "\n";
+        }
+        U = U->next;
+    }
+    cout << "Total pengguna yang belum pernah berkomentar: " << jumlah << "\n";
+}
+
+// PIC: Vyra Syabina
+void countPostTanpaRelasi(ListPost LP, ListComment LC) {
+    if (LP.first == NULL) {
+        cout << "Belum ada postingan.\n";
+        return;
+    }
+    int jumlah = 0;
+    adrPost P = LP.first;
+    while (P != NULL) {
+        bool ada = false;
+        adrComment C = LC.first;
+        while (C != NULL && !ada) {
+            if (C->parentPost == P) {
+                ada = true;
+            }
+            C = C->next;
+        }
+        if (!ada) {
+            jumlah++;
+            cout << "  - " << P->info.id_post << " " << P->info.isi_post << "\n";
+        }
+        P = P->next;
+    }
+    cout << "Total postingan tanpa komentar: " << jumlah << "\n";
+}
+
+// PIC: Vyra Syabina
+void menuEditRelasi(ListPost LP, ListUser LU, ListComment &LC) {
+    if (LC.first == NULL) {
+        cout << "Belum ada komentar.\n";
+        return;
+    }
+    string id;
+    cout << "ID Komentar yang mau diubah: ";
+    cin >> id;
+    adrComment C = findCommentByID(LC, id);
+    if (C == NULL) {
+        cout << "Komentar " << id << " tidak ditemukan.\n";
+        return;
+    }
+    cout << "Saat ini: Post " << C->parentPost->info.id_post << " oleh "
+         << C->childUser->info.id_user << "\n";
+    cout << "1. Ganti pemilik komentar (User)\n";
+    cout << "2. Pindahkan komentar ke postingan lain\n";
+    int opsi = inputAngka("Pilih: ");
+    switch (opsi) {
+        case 1: {
+            string idUser;
+            cout << "ID User baru: ";
+            cin >> idUser;
+            adrUser U = findUserByID(LU, idUser);
+            if (U == NULL) {
+                cout << "Akun tidak ditemukan.\n";
+                return;
+            }
+            C->childUser = U;
+            cout << "Pemilik komentar " << id << " diganti ke " << idUser << ".\n";
+            break;
+        }
+        case 2: {
+            string idPost;
+            cout << "ID Postingan baru: ";
+            cin >> idPost;
+            adrPost P = findPostByID(LP, idPost);
+            if (P == NULL) {
+                cout << "Postingan tidak ditemukan.\n";
+                return;
+            }
+            C->parentPost = P;
+            cout << "Komentar " << id << " dipindahkan ke postingan " << idPost << ".\n";
+            break;
+        }
+        default:
+            cout << "Pilihan tidak valid.\n";
+    }
 }
